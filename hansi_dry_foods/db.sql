@@ -1,0 +1,31 @@
+CREATE TABLE admins (
+id INT AUTO_INCREMENT PRIMARY KEY,
+username VARCHAR(100),
+password VARCHAR(255)
+);
+INSERT INTO admins (username,password)
+VALUES ('admin', MD5('123456'));
+CREATE TABLE products (
+id INT AUTO_INCREMENT PRIMARY KEY,
+name VARCHAR(200),
+description TEXT,
+price DECIMAL(10,2),
+image VARCHAR(255)
+);
+CREATE TABLE orders (
+id INT AUTO_INCREMENT PRIMARY KEY,
+customer_name VARCHAR(200),
+phone VARCHAR(20),
+product_id INT,
+quantity INT,
+total DECIMAL(10,2),
+date TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE export_inquiries (
+id INT AUTO_INCREMENT PRIMARY KEY,
+name VARCHAR(200),
+email VARCHAR(200),
+country VARCHAR(100),
+message TEXT,
+date TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
